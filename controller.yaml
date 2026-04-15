@@ -1,0 +1,23 @@
+# controller.yaml
+# Runtime configuration for BandwidthController.
+
+controller:
+  host: "127.0.0.1"
+  port: 6633
+  ofp_version: "OpenFlow13"
+
+monitoring:
+  poll_interval_seconds: 5      # How often to request stats from switches
+  history_size: 120             # Max samples to retain per (dpid, port)
+  report_path: "reports/bandwidth_report.json"
+
+flow_rules:
+  table_miss_priority: 0
+  forwarding_priority: 1
+  idle_timeout: 30              # seconds; 0 = permanent
+  hard_timeout: 0
+
+iperf:
+  duration_seconds: 10
+  protocol: "tcp"               # tcp or udp
+  parallel_streams: 1

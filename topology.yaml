@@ -1,0 +1,25 @@
+# topology.yaml
+# Active topology configuration for bandwidth measurement experiments.
+# Change `active` to switch which topology the controller labels measurements with.
+
+active: linear
+
+topologies:
+  linear:
+    description: "Linear chain of switches, one host per switch"
+    switches: 4
+    hosts_per_switch: 1
+
+  tree:
+    description: "Binary tree topology"
+    depth: 2
+    fanout: 2
+
+  single:
+    description: "Single switch with multiple hosts"
+    hosts: 6
+
+  custom:
+    description: "Custom topology defined in run_topology.py"
+    switches: 3
+    hosts: 6
